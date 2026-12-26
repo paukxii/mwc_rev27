@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-mwc-ink antialiased overflow-x-hidden;
+    line-height: 1.65;
+  }
+  section,
+  footer {
+    scroll-margin-top: 118px;
+  }
+  @media (max-width: 1023px) {
+    section,
+    footer {
+      scroll-margin-top: 142px;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-[92%] max-w-wrap;
+  }
+  .kicker {
+    @apply mb-3.5 font-display text-[0.85rem] font-semibold uppercase tracking-[0.32em] text-mwc-gold;
+  }
+  .heading {
+    @apply font-display uppercase leading-[1.05] tracking-[0.01em];
+  }
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-transparent px-[34px] py-3.5 font-display text-[0.92rem] font-semibold uppercase tracking-[0.22em] no-underline transition-colors duration-300;
+  }
+  .btn-gold {
+    @apply bg-mwc-gold text-white hover:bg-mwc-gold-dark;
+  }
+  .btn-outline {
+    @apply border-white bg-transparent text-white hover:bg-white hover:text-mwc-black;
+  }
+  .btn-outline-dark {
+    @apply border-mwc-black bg-transparent text-mwc-black hover:bg-mwc-black hover:text-white;
+  }
+  .live-badge {
+    @apply ml-[7px] rounded-[3px] bg-mwc-live px-[7px] py-[2px] align-[2px] font-display text-[0.64rem] font-bold tracking-[0.16em] text-white;
+  }
+  .my {
+    @apply font-myanmar;
+    line-height: 1.95;
+  }
+}
+
+/* Scroll reveal (matches the live design's rise-in animation) */
+.reveal {
+  opacity: 0;
+}
+.reveal.in {
+  animation: rise 0.8s ease both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+  }
+  .reveal.in {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
