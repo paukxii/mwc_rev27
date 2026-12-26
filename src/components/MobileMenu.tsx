@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { handleSectionClick } from "./sectionNav";
 import { NAV_LINKS } from "../constants/site";
 
 /** Dropdown menu shown under the navbar on small screens. */
@@ -9,6 +10,7 @@ export default function MobileMenu({
   open: boolean;
   onNavigate: () => void;
 }) {
+  const { pathname } = useLocation();
   if (!open) return null;
   return (
     <nav
@@ -20,7 +22,10 @@ export default function MobileMenu({
         <Link
           key={link.href}
           to={`/${link.href}`}
-          onClick={onNavigate}
+          onClick={(e) => {
+            handleSectionClick(e, link.href, pathname);
+            onNavigate();
+          }}
           className={`px-2.5 py-3.5 font-display text-base font-semibold uppercase tracking-[0.1em] text-mwc-black no-underline hover:text-mwc-gold ${
             i > 0 ? "border-t border-mwc-line" : ""
           }`}
@@ -30,7 +35,10 @@ export default function MobileMenu({
       ))}
       <Link
         to="/#offering"
-        onClick={onNavigate}
+        onClick={(e) => {
+          handleSectionClick(e, "#offering", pathname);
+          onNavigate();
+        }}
         className="mt-3.5 rounded-full bg-mwc-gold px-6 py-3 text-center font-display text-base font-semibold uppercase tracking-[0.2em] text-white no-underline hover:bg-mwc-gold-dark"
       >
         Give

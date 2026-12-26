@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { handleSectionClick } from "./sectionNav";
 import { NAV_LINKS, SITE } from "../constants/site";
 import MobileMenu from "./MobileMenu";
 
 /** Fixed header: black Sunday-times utility bar + white uppercase nav. */
 export default function Topbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   return (
     <header className="fixed inset-x-0 top-0 z-[60] bg-white">
@@ -30,6 +32,7 @@ export default function Topbar() {
         <div className="wrap flex min-h-[76px] items-center gap-[18px]">
           <Link
             to="/#hero"
+            onClick={(e) => handleSectionClick(e, "#hero", pathname)}
             aria-label="Myanmar Worship Center — home"
             className="flex min-h-[48px] flex-none items-center gap-[13px] text-mwc-black no-underline"
           >
@@ -58,6 +61,7 @@ export default function Topbar() {
               <Link
                 key={link.href}
                 to={`/${link.href}`}
+                onClick={(e) => handleSectionClick(e, link.href, pathname)}
                 className="whitespace-nowrap px-1.5 py-3 font-display text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-mwc-black no-underline hover:text-mwc-gold min-[1521px]:px-2 min-[1521px]:text-[0.84rem] min-[1521px]:tracking-[0.1em]"
               >
                 {link.label}
@@ -65,6 +69,7 @@ export default function Topbar() {
             ))}
             <Link
               to="/#offering"
+              onClick={(e) => handleSectionClick(e, "#offering", pathname)}
               className="ml-2.5 whitespace-nowrap rounded-full bg-mwc-gold px-5 py-[11px] font-display text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-white no-underline hover:bg-mwc-gold-dark min-[1521px]:px-6 min-[1521px]:text-[0.84rem]"
             >
               Give
